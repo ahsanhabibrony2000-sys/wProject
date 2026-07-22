@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Attendance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+  <style>:root{--purple:#0b3a6e;--lav:#e8f0f8;--green:#16846b;--orange:#bd7a13;--red:#bf4d57;--bg:#f5f8fb}.sidebar,.login-promo{background:#082b50}.sidebar .brand-mark,.brand-mark{background:#c69439}.primary{background:#0b3a6e;box-shadow:0 5px 13px #0b3a6e38}.primary:hover{background:#082b50}.nav-item.active,.nav-item:hover{background:#174d80}.promo-copy em,.promo-stat span{color:#e3b765}.biometric-note{display:flex;gap:11px;align-items:center;margin:0 0 14px;padding:11px 15px;background:#eaf2f9;border:1px solid #d1e1f0;border-radius:9px;color:#0b3a6e}.biometric-note>span{font-size:22px}.biometric-note b{font-size:12px;display:block}.biometric-note small{font-size:11px;color:#55718f;display:block;margin-top:2px}.biometric-btn{border:1px solid #c8dceb;background:#f2f7fb;color:#0b3a6e;border-radius:7px;padding:7px 9px;font-size:10px;font-weight:700;cursor:pointer;margin-right:10px}.biometric-btn.verified{border-color:#c8ebdf;background:#e7f6f1;color:#248e72}.biometric-btn:disabled{opacity:.7;cursor:wait}.class-manager{padding:16px 18px;margin-bottom:16px}.class-manager h3{margin:0;font:700 14px Manrope}.class-manager p{margin:4px 0 12px;color:#818596;font-size:11px}.class-add{display:flex;gap:8px}.class-add input{flex:1;border:1px solid #dddde7;border-radius:8px;padding:9px 10px;font-size:12px}.class-chips{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}.class-chip{border:1px solid #d4e3ef;border-radius:18px;background:#f1f7fb;color:#0b3a6e;padding:5px 9px;font-size:11px}.class-chip button{border:0;background:transparent;color:#55718f;cursor:pointer;margin-left:5px;font-size:14px;line-height:1}.email-attention{border:1px solid #d3e1ee;background:#f4f8fb;color:#0b3a6e;border-radius:7px;padding:7px 10px;font-size:10px;font-weight:700;cursor:pointer}.email-attention:hover{background:#e5f0f8}</style>
+  <style>.attention-row{grid-template-columns:1.4fr .7fr 1fr .5fr auto}@media(max-width:680px){.attention-row{grid-template-columns:1fr auto}.attention-row .email-attention{grid-column:2}}</style>
+</head>
+<body>
+  <div id="login-screen" class="login-screen">
+    <section class="login-promo">
+      <a class="brand"><span class="brand-mark">S</span> Smart Attendance</a>
+      <div class="promo-copy">
+        <p class="eyebrow">STUDENT SUCCESS, SIMPLIFIED</p>
+        <h1>Every student.<br><em>Present</em> for progress.</h1>
+        <p>Keep your classroom in sync with a clearer, kinder way to manage attendance.</p>
+      </div>
+      <div class="promo-stat"><span>94.2%</span><small>average attendance<br>this month</small></div>
+    </section>
+    <section class="login-form-wrap">
+      <form id="login-form" class="login-card">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h2>Smart Attendance</h2>
+        <p class="muted">Enter your details to access your classroom.</p>
+        <label>Email address<input id="email" type="email" value="teacher@attendance.edu" required></label>
+        <label>Password<input id="password" type="password" value="password" required></label>
+        <div class="form-row"><label class="check"><input type="checkbox" checked> Remember me</label><a href="#">Forgot password?</a></div>
+        <button class="primary wide" type="submit">Sign in <span>→</span></button>
+        <p class="hint">Demo mode — any email and password will work.</p>
+      </form>
+    </section>
+  </div>
+
+  <div id="app" class="app hidden">
+    <aside class="sidebar">
+      <a class="brand"><span class="brand-mark">S</span> Smart Attendance</a>
+      <nav>
+        <button class="nav-item active" data-page="dashboard"><span>▦</span> Overview</button>
+        <button class="nav-item" data-page="students"><span>♙</span> Students</button>
+        <button class="nav-item" data-page="attendance"><span>✓</span> Attendance</button>
+        <button class="nav-item" data-page="reports"><span>▤</span> Reports</button>
+      </nav>
+      <div class="sidebar-bottom"><button class="nav-item"><span>⚙</span> Settings</button><button id="sign-out" class="nav-item"><span>↪</span> Sign out</button></div>
+    </aside>
+    <main>
+      <header class="topbar"><button id="menu-btn" class="menu-btn">☰</button><div><p id="date-label" class="eyebrow"></p><h2 id="page-title">Good morning, Ms. Khan <span>✦</span></h2></div><div class="top-actions"><button class="icon-btn">⌕</button><button class="icon-btn notification">♢</button><div class="avatar">SK</div></div></header>
+
+      <section id="dashboard" class="page active-page">
+        <div class="summary-grid">
+          <article class="summary-card purple"><div class="summary-icon">♙</div><div><span>Total students</span><strong id="total-students">0</strong><small><b>+2</b> from last month</small></div></article>
+          <article class="summary-card green"><div class="summary-icon">✓</div><div><span>Present today</span><strong id="present-today">0</strong><small><b id="present-rate">0%</b> of total students</small></div></article>
+          <article class="summary-card orange"><div class="summary-icon">◷</div><div><span>Late arrivals</span><strong id="late-today">0</strong><small>Marked for today</small></div></article>
+          <article class="summary-card red"><div class="summary-icon">−</div><div><span>Absent today</span><strong id="absent-today">0</strong><small>Marked for today</small></div></article>
+        </div>
+        <div class="dashboard-grid">
+          <article class="panel attendance-overview"><div class="panel-head"><div><h3>Attendance overview</h3><p>Class attendance over the last 7 days</p></div><select id="chart-period"><option>This week</option><option>Last week</option></select></div><div class="chart"><div class="y-labels"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="bars" id="weekly-bars"></div></div><div class="chart-legend"><span><i class="present-dot"></i> Present</span><span><i class="absent-dot"></i> Absent</span></div></article>
+          <article class="panel quick-panel"><div class="panel-head"><div><h3>Quick actions</h3><p>Get things done faster</p></div></div><button class="quick-action" data-go="attendance"><i>✓</i><span><b>Take attendance</b><small>Mark today's class</small></span><em>→</em></button><button class="quick-action" data-go="students"><i>+</i><span><b>Add a student</b><small>Grow your class list</small></span><em>→</em></button><button class="quick-action" data-go="reports"><i>▤</i><span><b>View reports</b><small>Track class progress</small></span><em>→</em></button></article>
+        </div>
+        <article class="panel recent-panel"><div class="panel-head"><div><h3>Students needing attention</h3><p>Attendance below 75% this month</p></div><button class="text-btn" data-go="reports">View report →</button></div><div id="attention-list"></div></article>
+      </section>
+
+      <section id="students" class="page">
+        <div class="page-action"><div><h2>Student directory</h2><p>Manage your class roster and student details.</p></div><button id="add-student" class="primary">+ Add student</button></div>
+        <div class="class-manager panel"><h3>Class management</h3><p>Create the class names your school uses. They will be available everywhere in the system.</p><div class="class-add"><input id="new-class-name" placeholder="e.g. Grade 8 Science"><button id="add-class" class="primary" type="button">+ Add class</button></div><div id="class-chips" class="class-chips"></div></div>
+        <div class="toolbar"><div class="search"><span>⌕</span><input id="student-search" placeholder="Search by name, ID or email"></div><select id="class-filter"><option value="all">All classes</option></select></div>
+        <div class="panel table-panel"><table><thead><tr><th>Student</th><th>Student ID</th><th>Class</th><th>Attendance</th><th>Status</th><th></th></tr></thead><tbody id="student-table"></tbody></table><div id="empty-students" class="empty hidden">No students match your search.</div></div>
+      </section>
+
+      <section id="attendance" class="page">
+        <div class="page-action"><div><h2>Take attendance</h2><p>Mark attendance for your class.</p></div><button id="save-attendance" class="primary">Save attendance</button></div>
+        <div class="attendance-controls panel"><label>Date<input id="attendance-date" type="date"></label><label>Class<select id="attendance-class"><option value="all">All classes</option></select></label><div class="mark-all"><span>Mark all as</span><button id="mark-all-present" class="status present">Present</button><button id="mark-all-absent" class="status absent">Absent</button></div></div>
+        <div class="biometric-note"><span>◉</span><div><b>Face-recognition check-in</b><small>Enroll once, then use Face ID or Windows Hello Face to securely mark a student present.</small></div></div>
+        <div id="attendance-list" class="attendance-list"></div>
+      </section>
+
+      <section id="reports" class="page">
+        <div class="page-action"><div><h2>Attendance reports</h2><p>Understand class patterns at a glance.</p></div><button id="export-report" class="secondary">⇩ Export CSV</button></div>
+        <div class="report-grid"><article class="panel report-score"><p>CLASS ATTENDANCE RATE</p><strong id="overall-rate">0%</strong><div class="progress"><i id="overall-progress"></i></div><small>Across all recorded days</small></article><article class="panel"><h3>Attendance by class</h3><div id="class-report" class="class-report"></div></article></div>
+        <article class="panel table-panel"><div class="panel-head"><div><h3>Individual attendance</h3><p>Student attendance percentage and recent record</p></div><select id="report-sort"><option value="low">Lowest attendance</option><option value="high">Highest attendance</option><option value="name">Student name</option></select></div><table><thead><tr><th>Student</th><th>Class</th><th>Present</th><th>Absent</th><th>Attendance rate</th></tr></thead><tbody id="report-table"></tbody></table></article>
+      </section>
+    </main>
+  </div>
+
+  <div id="student-modal" class="modal hidden"><div class="modal-card"><button class="close-modal">×</button><p class="eyebrow">STUDENT PROFILE</p><h2 id="modal-title">Add student</h2><form id="student-form"><input id="edit-id" type="hidden"><label>Full name<input id="student-name" required placeholder="e.g. Aisha Rahman"></label><label>Student ID<input id="student-id" required placeholder="e.g. STU-2026-014"></label><label>Email address<input id="student-email" type="email" required placeholder="student@email.com"></label><label>Class<select id="student-class" required></select></label><div class="modal-actions"><button type="button" class="secondary close-modal">Cancel</button><button class="primary" type="submit">Save student</button></div></form></div></div>
+  <div id="toast" class="toast"></div>
+  <script src="app.js"></script>
+  <script src="custom-classes.js"></script>
+</body>
+</html>
